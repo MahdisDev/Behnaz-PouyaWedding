@@ -15,6 +15,10 @@
     font-family:'Poppins',sans-serif;
 }
 
+img{
+    border-radius:20px;
+}
+
 html{
     scroll-behavior:smooth;
 }
@@ -26,29 +30,50 @@ body{
 }
 
     .hero {
+        position: relative;
         height: 100vh;
         width: 80%;
         margin: 0 auto;
-        background: linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)), url('Images/1.jpeg');
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
-        background-color: #fff8f4;
-        transition: background-image 1s ease-in-out;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
+        background-color: #fff;
+        overflow: hidden;
         color: white;
     }
 
+    .hero::after {
+        display: none;
+    }
+
+    .hero-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: brightness(.65);
+    }
+
+    .hero > div {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 16px;
+    }
+
 .hero h1{
-    font-size:4rem;
+    max-width:100%;
+    font-size:clamp(2rem, 8vw, 4rem);
+    line-height:1.1;
     margin-bottom:15px;
 }
 
 .hero p{
-    font-size:1.2rem;
+    max-width:100%;
+    font-size:clamp(.9rem, 3.5vw, 1.2rem);
+    line-height:1.4;
     margin-bottom:25px;
 }
 
@@ -107,14 +132,19 @@ section{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
     gap:20px;
+    align-items:start;
 }
 
 .gallery img{
     width:100%;
     height:320px;
     object-fit:contain;
+    object-position:center;
+    max-width:100%;
     background:#faf5f0;
+    display:block;
     border-radius:20px;
+    overflow:hidden;
 }
 
 .countdown{
@@ -169,21 +199,32 @@ footer{
     padding:25px;
 }
 
-@media(max-width:768px){
+@media(max-width:900px){
     .hero{
-        width:100%;
-        height:80svh;
-        background-size:contain;
-        background-color:#fff8f4;
+        width:auto;
+        margin:0;
+        padding:80px 10%;
+        height:auto !important;
+        min-height:0;
+    }
+
+    .hero::after{
+        inset:80px 10%;
+    }
+
+    .hero > div{
+        inset:80px 10%;
+    }
+
+    .hero-image{
+        height:auto !important;
+        object-fit:contain;
     }
 
     .story{
         grid-template-columns:1fr;
     }
 
-    .hero h1{
-        font-size:2.5rem;
-    }
 }
 </style>
 </head>
@@ -191,6 +232,7 @@ footer{
 <body>
 
 <section class="hero">
+    <img class="hero-image" src="Images/1.jpeg" alt="">
     <div>
         <h1>Behnaz & Pouya</h1>
         <p>We're getting married • 12 October 2027</p>
@@ -275,6 +317,7 @@ footer{
 <script>
 (() => {
     const hero = document.querySelector(".hero");
+    const heroImage = document.querySelector(".hero-image");
     const timer = document.querySelector("#timer");
     const heroImages = [
         "Images/1.jpeg",
@@ -285,14 +328,13 @@ footer{
     ];
     let heroImageIndex = 0;
 
-    if (!(hero instanceof HTMLElement) || !(timer instanceof HTMLElement)) {
+    if (!(hero instanceof HTMLElement) || !(heroImage instanceof HTMLImageElement) || !(timer instanceof HTMLElement)) {
         return;
     }
 
     setInterval(() => {
         heroImageIndex = (heroImageIndex + 1) % heroImages.length;
-        hero.style.backgroundImage =
-            "linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)), url('" + heroImages[heroImageIndex] + "')";
+        heroImage.src = heroImages[heroImageIndex];
     }, 5000);
 
     const weddingDate = new Date("October 12, 2027 17:00:00").getTime();
