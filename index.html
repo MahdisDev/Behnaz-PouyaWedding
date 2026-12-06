@@ -25,24 +25,22 @@ body{
     margin:0;
 }
 
-.hero{ 
-    height:100vh;
-    background:
-    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
-    url('Images/1.jpeg');
-    background-size:80% auto;
-    background-repeat:no-repeat;
-    background-position:center;
-    background-color:#333;
-    width:100%;
-    background-position:center;
-    transition:background-image 1s ease-in-out;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    color:white;
-}
+    .hero {
+        height: 100vh;
+        width: 80%;
+        margin: 0 auto;
+        background: linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)), url('Images/1.jpeg');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-color: #333;
+        transition: background-image 1s ease-in-out;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+    }
 
 .hero h1{
     font-size:4rem;
@@ -114,7 +112,8 @@ section{
 .gallery img{
     width:100%;
     height:320px;
-    object-fit:cover;
+    object-fit:contain;
+    background:#faf5f0;
     border-radius:20px;
 }
 
@@ -196,7 +195,7 @@ footer{
     <h2 class="section-title">Our Story</h2>
 
     <div class="story">
-        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80" alt="A couple holding hands">
+        <img src="Images/Story.jpeg" alt="A couple holding hands">
 
         <div>
             <p>
@@ -241,9 +240,9 @@ footer{
     <h2 class="section-title">Gallery</h2>
 
     <div class="gallery">
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552" alt="Wedding couple outdoors">
-        <img src="https://images.unsplash.com/photo-1525258946800-98cfd641d0de" alt="Wedding celebration">
-        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf" alt="Wedding ceremony">
+        <img src="Images/G1.jpeg" alt="Wedding couple">
+        <img src="Images/G2.jpeg" alt="Wedding ring">
+        <img src="Images/G3.jpeg" alt="Wedding ceremony">
     </div>
 </section>
 
@@ -275,10 +274,7 @@ footer{
         "Images/2.jpeg",
         "Images/3.jpeg",
         "Images/4.jpeg",
-        "Images/5.jpeg",
-        "Images/6.jpeg",
-        "Images/7.jpeg",
-        "Images/8.jpeg"
+        "Images/5.jpeg"
     ];
     let heroImageIndex = 0;
 
