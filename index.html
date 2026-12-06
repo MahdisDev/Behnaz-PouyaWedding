@@ -191,7 +191,7 @@ footer{
     <h2 class="section-title">Our Story</h2>
 
     <div class="story">
-        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80">
+        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80" alt="A couple holding hands">
 
         <div>
             <p>
@@ -236,9 +236,9 @@ footer{
     <h2 class="section-title">Gallery</h2>
 
     <div class="gallery">
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552">
-        <img src="https://images.unsplash.com/photo-1525258946800-98cfd641d0de">
-        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552" alt="Wedding couple outdoors">
+        <img src="https://images.unsplash.com/photo-1525258946800-98cfd641d0de" alt="Wedding celebration">
+        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf" alt="Wedding ceremony">
     </div>
 </section>
 
@@ -262,28 +262,50 @@ footer{
 </footer>
 
 <script>
-const hero = document.querySelector(".hero");
-const heroImages = ["Images/2.jpeg", "Images/3.jpeg"];
-let heroImageIndex = 0;
+(() => {
+    const hero = document.querySelector(".hero");
+    const timer = document.querySelector("#timer");
+    const heroImages = [
+        "Images/1.jpeg",
+        "Images/2.jpeg",
+        "Images/3.jpeg",
+        "Images/4.jpeg",
+        "Images/5.jpeg",
+        "Images/6.jpeg",
+        "Images/7.jpeg",
+        "Images/8.jpeg"
+    ];
+    let heroImageIndex = 0;
 
-setInterval(() => {
-    heroImageIndex = (heroImageIndex + 1) % heroImages.length;
-    hero.style.backgroundImage =
-        "linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)), url('" + heroImages[heroImageIndex] + "')";
-}, 5000);
+    if (!(hero instanceof HTMLElement) || !(timer instanceof HTMLElement)) {
+        return;
+    }
 
-const weddingDate = new Date("June 14, 2027 17:00:00").getTime();
+    setInterval(() => {
+        heroImageIndex = (heroImageIndex + 1) % heroImages.length;
+        hero.style.backgroundImage =
+            "linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)), url('" + heroImages[heroImageIndex] + "')";
+    }, 5000);
 
-setInterval(() => {
-    const now = new Date().getTime();
-    const distance = weddingDate - now;
+    const weddingDate = new Date("October 12, 2027 17:00:00").getTime();
 
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+    const updateTimer = () => {
+        const distance = weddingDate - Date.now();
 
-    document.getElementById("timer").innerHTML =
-        days + " Days " + hours + " Hours";
-}, 1000);
+        if (distance <= 0) {
+            timer.textContent = "Our big day has arrived!";
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+        timer.textContent = days + " Days " + hours + " Hours";
+    };
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+})();
 </script>
 
 </body>
